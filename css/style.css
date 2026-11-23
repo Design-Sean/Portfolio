@@ -13,6 +13,7 @@
   /* Färger */
   --color-background: #000;   /* Background/Primary */
   --color-text: #fff;         /* Text/Primary */
+  --color-accent: #0d00ff;    /* Hover-färgen i Link-komponenten */
 
   /* Typografi */
   --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -35,6 +36,26 @@
 
   /* Form */
   --radius: 1rem;                 /* Corner/Radius 16px */
+
+  /* Navigation */
+  --menu-gap: 4rem;               /* 64px mellan raderna i den öppna mobilmenyn */
+  --menu-line: 0.3125rem;         /* 5px tjock linje under mobilmenyn */
+
+  /* Headerns höjd: padding + en textrad (37px mobil, 58px desktop).
+     Används för att ankarlänkarna inte ska hamna under den sticky headern. */
+  --header-height: calc(2 * var(--grid-gap) + var(--line-height) * var(--font-size-link-sm));
+}
+
+/* Öppen mobilmeny: bar + 64px + tre länkrader + 64px (321px) */
+@media (width < 48em) {
+  :root:has(.site-header__toggle-input:checked) {
+    --header-height: calc(
+      2 * var(--grid-gap)
+      + var(--line-height) * var(--font-size-link-sm)
+      + 2 * var(--menu-gap)
+      + 3 * var(--line-height) * var(--font-size-heading)
+    );
+  }
 }
 
 @media (min-width: 48em) {
@@ -72,6 +93,14 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Låt mobilmenyn trycka ned innehållet på samma sätt i alla webbläsare */
+  overflow-anchor: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 img,
@@ -101,7 +130,11 @@ a {
    3. Bas
    ========================================================================== */
 
+/* Figma: Desktop/Mobile-ramen är en kolumn med 32px mellan nav, main och footer */
 body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
   min-height: 100vh;
   background-color: var(--color-background);
   color: var(--color-text);
@@ -122,6 +155,20 @@ h2 {
 /* Tomrad mellan stycken, som den tomma raden i Figma */
 p + p {
   margin-top: calc(var(--line-height) * 1em);
+}
+
+/* Hover-läget i Link-komponenten: texten blir blå.
+   Bara på enheter med mus, så att färgen inte "fastnar" efter ett tryck på mobil. */
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-accent);
+  }
+}
+
+/* Tydlig fokusram för tangentbordsanvändare */
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
 }
 
 
@@ -150,12 +197,127 @@ p + p {
   font-size: var(--font-size-body);
 }
 
-/* Link-sm – Regular 16/20 */
-.site-header {
-  font-size: var(--font-size-link-sm);
-}
-
 .footer__link--underline {
   text-decoration: underline;
   text-underline-position: from-font;
+}
+
+
+/* ==========================================================================
+   5. Navigation
+   Mobil: namn + Menu. Menu fäller ut stora länkar och en linje (Open=True).
+   Desktop: namn till vänster, Case/About/Contact till höger.
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: var(--grid-gap);
+  background-color: var(--color-background);
+  font-size: var(--font-size-link-sm);   /* Link-sm */
+  white-space: nowrap;
+}
+
+.site-header__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Checkboxen syns inte, men går att nå med Tab och växla med mellanslag */
+.site-header__toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+/* "Menu"/"Close": större klickyta än texten, utan att ändra layouten */
+.site-header__toggle {
+  margin: calc(-1 * var(--grid-gap));
+  padding: var(--grid-gap);
+  cursor: pointer;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .site-header__toggle:hover {
+    color: var(--color-accent);
+  }
+}
+
+.site-header__toggle-input:focus-visible + .site-header__toggle {
+  outline: 2px solid var(--color-text);
+  outline-offset: -4px;
+}
+
+.site-header__toggle-text--close,
+.site-header__toggle-input:checked + .site-header__toggle .site-header__toggle-text--open {
+  display: none;
+}
+
+.site-header__toggle-input:checked + .site-header__toggle .site-header__toggle-text--close {
+  display: inline;
+}
+
+/* Mobilmenyn är stängd tills checkboxen är ikryssad */
+.site-nav {
+  display: none;
+  padding-top: var(--menu-gap);
+}
+
+.site-header:has(.site-header__toggle-input:checked) .site-nav {
+  display: block;
+}
+
+.site-nav__list {
+  font-size: var(--font-size-heading);    /* Heading */
+}
+
+/* Linjen under menyn: 356 × 5 px i Figma (3 px kortare än innehållet) */
+.site-nav::after {
+  content: "";
+  display: block;
+  width: calc(100% - 3px);
+  height: var(--menu-line);
+  margin-top: calc(var(--menu-gap) - var(--menu-line));
+  background-color: var(--color-text);
+}
+
+/* Ankarlänkarna (#case, #about, #contact) hamnar under headern */
+.footer__group {
+  scroll-margin-top: calc(var(--header-height) + var(--section-gap));
+}
+
+@media (min-width: 48em) {
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .site-header__toggle-input,
+  .site-header__toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    padding-top: 0;
+  }
+
+  .site-nav::after {
+    content: none;
+  }
+
+  /* Links-gruppen är 204px bred med jämnt avstånd mellan länkarna */
+  .site-nav__list {
+    display: flex;
+    justify-content: space-between;
+    width: 12.75rem;
+    font-size: inherit;                   /* Link-sm */
+  }
 }

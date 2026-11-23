@@ -11,7 +11,17 @@
 
   <!-- ========== Navigation ========== -->
   <header class="site-header">
-    <a class="site-header__name" href="#">Sean Axelsson Smith</a>
+    <div class="site-header__bar">
+      <a class="site-header__name" href="#">Sean Axelsson Smith</a>
+
+      <!-- Mobilmenyn styrs av en dold checkbox (ingen JavaScript).
+           Etiketten visar "Menu" när menyn är stängd och "Close" när den är öppen. -->
+      <input class="site-header__toggle-input" type="checkbox" id="menu-toggle">
+      <label class="site-header__toggle" for="menu-toggle">
+        <span class="site-header__toggle-text site-header__toggle-text--open">Menu</span>
+        <span class="site-header__toggle-text site-header__toggle-text--close">Close</span>
+      </label>
+    </div>
 
     <nav class="site-nav" aria-label="Main">
       <ul class="site-nav__list">
