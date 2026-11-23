@@ -14,6 +14,7 @@
   --color-background: #000;   /* Background/Primary */
   --color-text: #fff;         /* Text/Primary */
   --color-accent: #0d00ff;    /* Hover-färgen i Link-komponenten */
+  --color-placeholder: #9d9d9d; /* Media card-bakgrund medan bilden laddar */
 
   /* Typografi */
   --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -320,5 +321,88 @@ p + p {
     justify-content: space-between;
     width: 12.75rem;
     font-size: inherit;                   /* Link-sm */
+  }
+}
+
+
+/* ==========================================================================
+   6. Hero
+   Ett rutnät med rubriken och fem bildkort (Media card).
+   Mobil: 6 kolumner, 8px gap. Desktop: 12 kolumner, 16px gap.
+   Korten placeras i ordning; grid-column styr bredden och raderna
+   fylls automatiskt (rubrik / KISK / två kort / två kort).
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding: var(--grid-margin);
+}
+
+.hero__title {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
+/* Media card: bilden fyller kortet och beskärs (object-fit: cover) */
+.media-card {
+  width: 100%;
+  height: auto;
+  align-self: start;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background-color: var(--color-placeholder);
+}
+
+/* 16:9 – hela bredden */
+.media-card--kisk {
+  grid-column: 1 / -1;
+  aspect-ratio: 1408 / 768;
+}
+
+/* 4:5 – mobil kolumn 1–4 */
+.media-card--thinking {
+  grid-column: 1 / span 4;
+  aspect-ratio: 4 / 5;
+}
+
+/* 1:1 – mobil kolumn 5–6 */
+.media-card--spike {
+  grid-column: 5 / span 2;
+  aspect-ratio: 1 / 1;
+}
+
+/* 1:1 – mobil kolumn 1–2 */
+.media-card--taco {
+  grid-column: 1 / span 2;
+  aspect-ratio: 1 / 1;
+}
+
+/* 1:1 – mobil kolumn 3–6 */
+.media-card--door {
+  grid-column: 3 / span 4;
+  aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 48em) {
+  .hero__title {
+    grid-column: 1 / span 6;
+  }
+
+  .media-card--thinking {
+    grid-column: 1 / span 6;
+  }
+
+  .media-card--spike {
+    grid-column: 7 / span 6;
+  }
+
+  .media-card--taco {
+    grid-column: 1 / span 4;
+  }
+
+  .media-card--door {
+    grid-column: 5 / span 8;
   }
 }
