@@ -36,7 +36,52 @@
   <main class="main">
     <section class="hero" aria-labelledby="hero-title">
       <h1 class="hero__title" id="hero-title">Digital Designer based in Gothenburg</h1>
-      <!-- Bildrutnätet läggs till i steg 3 och 4 -->
+
+      <!-- Bildkort (Media card i Figma). sizes = bildens bredd i layouten:
+           mobil 6 kolumner, desktop 12 kolumner, max 1440px. -->
+
+      <!-- 16:9, hela bredden -->
+      <img class="media-card media-card--kisk"
+           src="images/kisk-1408.webp"
+           srcset="images/kisk-704.webp 704w, images/kisk-1408.webp 1408w"
+           sizes="(min-width: 90em) 88rem, (min-width: 48em) calc(100vw - 2rem), calc(100vw - 1rem)"
+           width="1408" height="768"
+           alt="KISK logo: an orange dotted triangle with white arrows next to the word KISK in blue"
+           fetchpriority="high">
+
+      <!-- 4:5, mobil 4 kolumner / desktop 6 kolumner -->
+      <img class="media-card media-card--thinking"
+           src="images/thinking-about-death-696.webp"
+           srcset="images/thinking-about-death-348.webp 348w, images/thinking-about-death-696.webp 696w"
+           sizes="(min-width: 90em) 43.5rem, (min-width: 48em) calc(50vw - 1.5rem), calc(66.67vw - 0.83rem)"
+           width="696" height="870"
+           alt="Thinking About Death: black and white poster with people in a park and by a wooden door"
+           loading="lazy" decoding="async">
+
+      <!-- 1:1, mobil 2 kolumner / desktop 6 kolumner -->
+      <img class="media-card media-card--spike"
+           src="images/spike-brewery-696.webp"
+           srcset="images/spike-brewery-348.webp 348w, images/spike-brewery-696.webp 696w"
+           sizes="(min-width: 90em) 43.5rem, (min-width: 48em) calc(50vw - 1.5rem), calc(33.33vw - 0.67rem)"
+           width="696" height="696"
+           alt="Spike Brewery flavour wheel printed on a red vinyl record against a purple background"
+           loading="lazy" decoding="async">
+
+      <!-- 1:1, mobil 2 kolumner / desktop 4 kolumner -->
+      <img class="media-card media-card--taco"
+           src="images/swedish-taco-458.webp"
+           width="458" height="458"
+           alt="Swedish Taco table sign with a QR code for ordering"
+           loading="lazy" decoding="async">
+
+      <!-- 1:1, mobil 4 kolumner / desktop 8 kolumner -->
+      <img class="media-card media-card--door"
+           src="images/door-logo-933.webp"
+           srcset="images/door-logo-466.webp 466w, images/door-logo-933.webp 933w"
+           sizes="(min-width: 90em) 58.33rem, (min-width: 48em) calc(66.67vw - 1.67rem), calc(66.67vw - 0.83rem)"
+           width="933" height="933"
+           alt="White door with a round gold mirror logo, partly hidden behind eucalyptus leaves"
+           loading="lazy" decoding="async">
     </section>
   </main>
 
