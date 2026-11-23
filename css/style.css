@@ -13,7 +13,9 @@
   /* Färger */
   --color-background: #000;   /* Background/Primary */
   --color-text: #fff;         /* Text/Primary */
-  --color-accent: #0d00ff;    /* Hover-färgen i Link-komponenten */
+  /* Hover-färgen i Link-komponenten. Figma har #0d00ff (kontrast 2,46:1 mot svart),
+     här ljusad i samma nyans till 4,87:1 så att den klarar WCAG AA. */
+  --color-accent: #6c63ff;
   --color-placeholder: #9d9d9d; /* Media card-bakgrund medan bilden laddar */
 
   /* Typografi */

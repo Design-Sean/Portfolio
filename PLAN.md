@@ -55,7 +55,7 @@ Varje steg avslutas med en commit och en avstämning med dig innan nästa steg.
 - [x] **4. Hero:** rubriken "Digital Designer based in Gothenburg" och bildrutnätet. Desktop har 12 kolumner (16:9 över hela bredden, 4:5 och 1:1 sida vid sida, sedan 1:1 över 4 och 8 kolumner). Mobil har 6 kolumner med samma ordning. Bilderna får `aspect-ratio`, `object-fit: cover` och hörnradie.
 - [x] **5. Footer:** Case, Contact, Educ och About i rutnät. På desktop ligger Case i kolumn 1–2 med listan i 3–5, Contact och Educ i 7–8 med innehållet i 9–11, och About med två textspalter. På mobil ligger allt i en spalt. Länkar för `tel:`, `mailto:` och LinkedIn.
 - [x] **6. Responsivitet:** brytpunkt vid 768 px, flytande typografi med `clamp()`, och test på 375, 768, 1024, 1440 och 1920 px. Över 1440 px centreras header, hero och footer med maxbredd 1440 px.
-- [x] **7. Kontroll och finslipning:** jämförelse sida vid sida mot Figma (375 och 1440), HTML/CSS-validering, tillgänglighet (fokusramar, alt-texter, kontrast, `prefers-reduced-motion`) och `README.md`. *HTML kontrollerad lokalt (ingen online-validator). Hover-blått `#0d00ff` har kontrast 2,46:1 mot svart, se README.*
+- [x] **7. Kontroll och finslipning:** jämförelse sida vid sida mot Figma (375 och 1440), HTML/CSS-validering, tillgänglighet (fokusramar, alt-texter, kontrast, `prefers-reduced-motion`) och `README.md`. *HTML kontrollerad lokalt (ingen online-validator).*
 
 ## Git i Portfolio-mappen
 
@@ -79,3 +79,4 @@ Filerna i mappen är redan uppdaterade, så kommandona flyttar bara in historike
 
 - **Mobil-footern** har fast höjd (1248 px) med `overflow: clip` i Figma, så slutet av About-texten klipps bort. På sajten får footern växa så att hela texten syns. Av samma anledning har About-blocken sin naturliga höjd, så det andra stycket börjar ca 9 px högre än i Figma.
 - **Mobilmenyn** visas öppen på mobil-ramen i Figma. På sajten är den stängd vid sidladdning (läget `Open=False` från komponenten) och öppnas med Menu.
+- **Hover-färgen** är `#0d00ff` i Figma, vilket bara ger kontrasten 2,46:1 mot svart. På sajten används `#6c63ff`, samma nyans men ljusare, som ger 4,87:1 och klarar WCAG AA. Uppdatera gärna Link-komponenten i Figma så att den matchar.

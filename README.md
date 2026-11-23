@@ -38,5 +38,4 @@ Gå sedan till <http://localhost:8080>.
   menyn går att öppna med tangentbordet, mjuk scroll bara utan `prefers-reduced-motion`,
   och LinkedIn-länken säger till skärmläsare att den öppnas i ny flik.
 - Kontrast: vit text på svart ger 21:1.
-  **Känd punkt:** hover-färgen `#0d00ff` på svart ger bara 2,46:1 (WCAG AA kräver 4,5:1).
-  Den visas bara vid hover, men en ljusare blå skulle vara bättre.
+  Hover-färgen är `#6c63ff` (4,87:1). Figmas `#0d00ff` gav bara 2,46:1, och WCAG AA kräver 4,5:1.
