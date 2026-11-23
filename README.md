@@ -28,6 +28,7 @@ Gå sedan till <http://localhost:8080>.
 - **Från 768 px:** desktoplayout med 12 kolumner.
 - **Typografi:** skalar flytande med `clamp()` och blir exakt som i Figma vid 375 och 1440 px.
 - **Över 1440 px:** innehållet centreras med maxbredd 1440 px.
+- **Ljust/mörkt läge:** följer enhetens inställning (`prefers-color-scheme`) med färgerna från Figmas Light och Dark mode. Utan inställning visas Dark mode.
 
 ## Kontroll
 
@@ -37,5 +38,5 @@ Gå sedan till <http://localhost:8080>.
 - Tillgänglighet: semantiska landmärken (`header`, `nav`, `main`, `footer`), synlig fokusram,
   menyn går att öppna med tangentbordet, mjuk scroll bara utan `prefers-reduced-motion`,
   och LinkedIn-länken säger till skärmläsare att den öppnas i ny flik.
-- Kontrast: vit text på svart ger 21:1.
-  Hover-färgen är `#6c63ff` (4,87:1). Figmas `#0d00ff` gav bara 2,46:1, och WCAG AA kräver 4,5:1.
+- Kontrast: texten ger 21:1 i båda lägena. Hover-färgen är `#0d00ff` i Light mode (8,53:1)
+  och `#6c63ff` i Dark mode (4,87:1), eftersom Figmas `#0d00ff` bara ger 2,46:1 mot svart.

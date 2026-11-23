@@ -11,8 +11,23 @@
 
 :root {
   /* Färger */
-  --color-background: #000;   /* Background/Primary */
-  --color-text: #fff;         /* Text/Primary */
+  /* Primitives (samlingen Primitives i Figma) */
+  --neutral-100: #fff;
+  --neutral-200: #bbb;
+  --neutral-300: #8a8a8a;
+  --neutral-400: #646464;
+  --neutral-500: #424242;
+  --neutral-600: #000;
+
+  /* Färger (samlingen Color i Figma). Följer enhetens inställning:
+     Dark mode är grundläget (som Figma-ramarna), Light mode läggs på
+     med prefers-color-scheme: light längre ned. */
+  color-scheme: dark light;
+  --color-background: var(--neutral-600);        /* Background/Primary */
+  --color-background-secondary: var(--neutral-500); /* Background/Secondary */
+  --color-text: var(--neutral-100);              /* Text/Primary */
+  --color-text-secondary: var(--neutral-200);    /* Text/Secondary */
+  --color-border: var(--neutral-100);            /* Border/Primary */
   /* Hover-färgen i Link-komponenten. Figma har #0d00ff (kontrast 2,46:1 mot svart),
      här ljusad i samma nyans till 4,87:1 så att den klarar WCAG AA. */
   --color-accent: #6c63ff;
@@ -50,6 +65,18 @@
   /* Headerns höjd: padding + en textrad (37px mobil, 58px desktop).
      Används för att ankarlänkarna inte ska hamna under den sticky headern. */
   --header-height: calc(2 * var(--grid-gap) + var(--line-height) * var(--font-size-link-sm));
+}
+
+/* Light mode från Figma när enheten är inställd på ljust läge */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-background: var(--neutral-100);           /* Background/Primary */
+    --color-background-secondary: var(--neutral-200); /* Background/Secondary */
+    --color-text: var(--neutral-600);                 /* Text/Primary */
+    --color-text-secondary: var(--neutral-500);       /* Text/Secondary */
+    --color-border: var(--neutral-600);               /* Border/Primary */
+    --color-accent: #0d00ff;  /* Figmas hover-blå, 8,53:1 mot vitt */
+  }
 }
 
 /* Öppen mobilmeny: bar + 64px + tre länkrader + 64px (321px) */
@@ -187,7 +214,7 @@ p + p {
 
 /* Tydlig fokusram för tangentbordsanvändare */
 :focus-visible {
-  outline: 2px solid var(--color-text);
+  outline: 2px solid var(--color-border);
   outline-offset: 2px;
 }
 
@@ -270,7 +297,7 @@ p + p {
 }
 
 .site-header__toggle-input:focus-visible + .site-header__toggle {
-  outline: 2px solid var(--color-text);
+  outline: 2px solid var(--color-border);
   outline-offset: -4px;
 }
 
@@ -304,7 +331,7 @@ p + p {
   width: calc(100% - 3px);
   height: var(--menu-line);
   margin-top: calc(var(--menu-gap) - var(--menu-line));
-  background-color: var(--color-text);
+  background-color: var(--color-border);
 }
 
 /* Ankarlänkarna (#case, #about, #contact) hamnar under headern */

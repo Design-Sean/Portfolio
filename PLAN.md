@@ -10,6 +10,7 @@ Designen finns i två storlekar: **Desktop 1440 px** och **Mobil 375 px**.
 | --- | --- |
 | Repo | Lokalt git-repo med en commit för planen och sedan en per steg. Efter varje steg synkas filerna till Portfolio-mappen tillsammans med `portfolio.bundle`, som innehåller hela git-historiken (se "Git i Portfolio-mappen" nedan). |
 | Teknik | Bara HTML och CSS, inget JavaScript. |
+| Färgläge | Light och Dark mode från Figmas samling Color, kopplade till enhetens inställning med `prefers-color-scheme`. Dark är grundläget. |
 | Typsnitt | `"Helvetica Neue", Helvetica, Arial, sans-serif` (exakt på Mac/iOS). |
 | Brytpunkt | Mobillayout under 768 px, desktoplayout från 768 px. Texten skalar flytande så att den blir exakt som i Figma vid 375 px och 1440 px. |
 | Över 1440 px | Innehållet centreras med maxbredd 1440 px (Figmas `Grid/Design-size`). |
@@ -21,7 +22,7 @@ Designen finns i två storlekar: **Desktop 1440 px** och **Mobil 375 px**.
 
 | Token | Mobil | Desktop |
 | --- | --- | --- |
-| Bakgrund / text | `#000` / `#fff` | `#000` / `#fff` |
+| Bakgrund / text | Dark: `#000` / `#fff`, Light: `#fff` / `#000` (följer enhetens inställning) | samma |
 | Kolumner | 6 | 12 |
 | Gap och sidmarginal | 8 px | 16 px |
 | Avstånd mellan sektioner | 32 px | 32 px |
@@ -79,4 +80,4 @@ Filerna i mappen är redan uppdaterade, så kommandona flyttar bara in historike
 
 - **Mobil-footern** har fast höjd (1248 px) med `overflow: clip` i Figma, så slutet av About-texten klipps bort. På sajten får footern växa så att hela texten syns. Av samma anledning har About-blocken sin naturliga höjd, så det andra stycket börjar ca 9 px högre än i Figma.
 - **Mobilmenyn** visas öppen på mobil-ramen i Figma. På sajten är den stängd vid sidladdning (läget `Open=False` från komponenten) och öppnas med Menu.
-- **Hover-färgen** är `#0d00ff` i Figma, vilket bara ger kontrasten 2,46:1 mot svart. På sajten används `#6c63ff`, samma nyans men ljusare, som ger 4,87:1 och klarar WCAG AA. Uppdatera gärna Link-komponenten i Figma så att den matchar.
+- **Hover-färgen** är `#0d00ff` i Figma. I Light mode används den som den är (8,53:1 mot vitt). I Dark mode ger den bara 2,46:1 mot svart, så där används `#6c63ff`, samma nyans men ljusare (4,87:1, klarar WCAG AA).
