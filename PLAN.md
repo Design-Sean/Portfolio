@@ -55,7 +55,7 @@ Varje steg avslutas med en commit och en avstämning med dig innan nästa steg.
 - [x] **4. Hero:** rubriken "Digital Designer based in Gothenburg" och bildrutnätet. Desktop har 12 kolumner (16:9 över hela bredden, 4:5 och 1:1 sida vid sida, sedan 1:1 över 4 och 8 kolumner). Mobil har 6 kolumner med samma ordning. Bilderna får `aspect-ratio`, `object-fit: cover` och hörnradie.
 - [x] **5. Footer:** Case, Contact, Educ och About i rutnät. På desktop ligger Case i kolumn 1–2 med listan i 3–5, Contact och Educ i 7–8 med innehållet i 9–11, och About med två textspalter. På mobil ligger allt i en spalt. Länkar för `tel:`, `mailto:` och LinkedIn.
 - [x] **6. Responsivitet:** brytpunkt vid 768 px, flytande typografi med `clamp()`, och test på 375, 768, 1024, 1440 och 1920 px. Över 1440 px centreras header, hero och footer med maxbredd 1440 px.
-- [ ] **7. Kontroll och finslipning:** jämförelse sida vid sida mot Figma (375 och 1440), HTML/CSS-validering, tillgänglighet (fokusramar, alt-texter, kontrast, `prefers-reduced-motion`) och `README.md`.
+- [x] **7. Kontroll och finslipning:** jämförelse sida vid sida mot Figma (375 och 1440), HTML/CSS-validering, tillgänglighet (fokusramar, alt-texter, kontrast, `prefers-reduced-motion`) och `README.md`. *HTML kontrollerad lokalt (ingen online-validator). Hover-blått `#0d00ff` har kontrast 2,46:1 mot svart, se README.*
 
 ## Git i Portfolio-mappen
 
