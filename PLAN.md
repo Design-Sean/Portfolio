@@ -53,7 +53,7 @@ Varje steg avslutas med en commit och en avstämning med dig innan nästa steg.
 - [x] **2. Navigation:** sticky header. Desktop med namn till vänster och Case/About/Contact till höger. Mobil med Menu/Close som fäller ut menyn med stora länkar och en linje under, helt utan JS. Hover- och fokuslägen enligt Link-komponenten. Ankarlänkar med `scroll-margin` så att rubrikerna inte hamnar under den sticky headern.
 - [x] **3. Bilder:** exportera de fem bilderna (KISK, Thinking About Death, Spike Brewery, Swedish Taco, dörren), optimera dem (WebP plus `srcset` i två storlekar) och skriv alt-texter. *Just nu i 1x (samma pixelstorlek som i Figma). Kan bytas mot 2x-exporter för skarpare bild på Retina-skärmar.*
 - [x] **4. Hero:** rubriken "Digital Designer based in Gothenburg" och bildrutnätet. Desktop har 12 kolumner (16:9 över hela bredden, 4:5 och 1:1 sida vid sida, sedan 1:1 över 4 och 8 kolumner). Mobil har 6 kolumner med samma ordning. Bilderna får `aspect-ratio`, `object-fit: cover` och hörnradie.
-- [ ] **5. Footer:** Case, Contact, Educ och About i rutnät. På desktop ligger Case i kolumn 1–2 med listan i 3–5, Contact och Educ i 7–8 med innehållet i 9–11, och About med två textspalter. På mobil ligger allt i en spalt. Länkar för `tel:`, `mailto:` och LinkedIn.
+- [x] **5. Footer:** Case, Contact, Educ och About i rutnät. På desktop ligger Case i kolumn 1–2 med listan i 3–5, Contact och Educ i 7–8 med innehållet i 9–11, och About med två textspalter. På mobil ligger allt i en spalt. Länkar för `tel:`, `mailto:` och LinkedIn.
 - [ ] **6. Responsivitet:** brytpunkt vid 768 px, flytande typografi med `clamp()`, och test på 375, 768, 1024, 1440 och 1920 px.
 - [ ] **7. Kontroll och finslipning:** jämförelse sida vid sida mot Figma (375 och 1440), HTML/CSS-validering, tillgänglighet (fokusramar, alt-texter, kontrast, `prefers-reduced-motion`) och `README.md`.
 
@@ -77,5 +77,5 @@ Filerna i mappen är redan uppdaterade, så kommandona flyttar bara in historike
 
 ## Avvikelser från Figma (medvetna)
 
-- **Mobil-footern** har fast höjd (1248 px) med `overflow: clip` i Figma, så slutet av About-texten klipps bort. På sajten får footern växa så att hela texten syns.
+- **Mobil-footern** har fast höjd (1248 px) med `overflow: clip` i Figma, så slutet av About-texten klipps bort. På sajten får footern växa så att hela texten syns. Av samma anledning har About-blocken sin naturliga höjd, så det andra stycket börjar ca 9 px högre än i Figma.
 - **Mobilmenyn** visas öppen på mobil-ramen i Figma. På sajten är den stängd vid sidladdning (läget `Open=False` från komponenten) och öppnas med Menu.

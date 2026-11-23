@@ -406,3 +406,137 @@ p + p {
     grid-column: 5 / span 8;
   }
 }
+
+
+/* ==========================================================================
+   7. Footer
+   Fyra grupper (Case, Contact, Educ, About) med rubrik + innehåll.
+   Varje grupp är ett subgrid, så rubrik och innehåll följer footerns
+   kolumner. Mobil: allt i en spalt (kolumn 1–5 av 6).
+   Desktop: Case till vänster, Contact och Educ till höger, About under.
+   ========================================================================== */
+
+.footer {
+  /* Mobil: avstånden kommer från Figmas rutnät (rader i fr på 1248 px höjd) */
+  --footer-title-gap: 0.2102rem;   /* 3.36px  rubrik → innehåll */
+  --footer-group-gap: 5.0739rem;   /* 81.18px mellan grupperna */
+  --footer-first-gap: 3.3352rem;   /* 53.36px Case → Contact */
+  --footer-end: 7.0909rem;         /* 113.45px luft under About */
+
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  padding-inline: var(--grid-margin);
+  padding-bottom: var(--footer-end);
+  overflow-wrap: break-word;        /* t.ex. mejladressen på smala skärmar */
+}
+
+.footer__group {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-content: start;
+}
+
+.footer__group--contact {
+  margin-top: var(--footer-first-gap);
+}
+
+.footer__group--educ,
+.footer__group--about {
+  margin-top: var(--footer-group-gap);
+}
+
+.footer__title,
+.footer__list,
+.footer__text {
+  grid-column: 1 / span 5;
+  align-self: start;
+}
+
+.footer__list,
+.footer__text {
+  margin-top: var(--footer-title-gap);
+}
+
+/* Figma avrundar varje enradig text till hela pixlar (41.6 → 42, 31.2 → 31).
+   round() gör samma sak så att listorna blir lika höga som i Figma. */
+.footer__title,
+.footer__list > li {
+  line-height: round(nearest, calc(var(--line-height) * 1em), 1px);
+}
+
+/* Den andra About-texten slutar med en tom rad i Figma */
+.footer__text:last-child {
+  padding-bottom: calc(var(--line-height) * 1em);
+}
+
+/* About: två textblock under varandra med 16px mellan (Grid/P Gap) */
+.footer__text + .footer__text {
+  margin-top: var(--paragraph-gap);
+}
+
+@media (min-width: 48em) {
+  /* Desktop: rader enligt Figma. 153.33px luft överst, mellan och underst.
+     Rad 3 är flexibel och blir så hög att Educ slutar i linje med Case-listan. */
+  .footer {
+    --footer-spacer: 9.5833rem;    /* 153.33px */
+
+    grid-template-rows:
+      var(--footer-spacer)  /* 1 luft */
+      auto                  /* 2 Case + Contact */
+      1fr                   /* 3 utfyllnad */
+      auto                  /* 4 Educ */
+      var(--footer-spacer)  /* 5 luft */
+      auto                  /* 6 About */
+      var(--footer-spacer); /* 7 luft */
+    row-gap: var(--grid-gap);
+    padding-bottom: 0;
+  }
+
+  .footer__group--contact,
+  .footer__group--educ,
+  .footer__group--about,
+  .footer__list,
+  .footer__text,
+  .footer__text + .footer__text {
+    margin-top: 0;
+  }
+
+  .footer__group--case {
+    grid-column: 1 / span 6;
+    grid-row: 2 / span 3;
+  }
+
+  .footer__group--contact {
+    grid-column: 7 / span 6;
+    grid-row: 2;
+  }
+
+  .footer__group--educ {
+    grid-column: 7 / span 6;
+    grid-row: 4;
+  }
+
+  .footer__group--about {
+    grid-column: 1 / -1;
+    grid-row: 6;
+  }
+
+  /* Inom varje grupp: rubrik i kolumn 1–2, innehåll från kolumn 3 */
+  .footer__title {
+    grid-column: 1 / span 2;
+  }
+
+  .footer__list {
+    grid-column: 3 / span 4;
+  }
+
+  .footer__text {
+    grid-column: 3 / span 4;
+  }
+
+  .footer__text + .footer__text {
+    grid-column: 7 / span 4;
+  }
+}
