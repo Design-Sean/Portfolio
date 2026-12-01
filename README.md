@@ -8,10 +8,13 @@ Figma-filen [Portfolio](https://www.figma.com/design/ueukB8JlYo91mm6ys98ono/Port
 Öppna `index.html` direkt i webbläsaren, eller starta en enkel server från mappen:
 
 ```sh
-python3 -m http.server 8080
+python3 .claude/dev-server.py 8080
 ```
 
-Gå sedan till <http://localhost:8080>.
+Gå sedan till <http://localhost:8080>. Servern skickar `Cache-Control: no-store`,
+så att webbläsaren alltid hämtar senaste versionen av HTML och CSS
+(annars kan t.ex. Safari visa en gammal `style.css`).
+Den används också av förhandsvisningen i Claude (`.claude/launch.json`).
 
 ## Filer
 
